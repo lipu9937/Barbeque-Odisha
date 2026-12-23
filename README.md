@@ -6,14 +6,15 @@ MongoDB, Express, React (Vite), Node.js, Tailwind CSS and JWT login, laid out li
 You need Node.js 18+ and MongoDB (installed and running, or a MongoDB Atlas link).
 
 ```
-npm run dev
+npm run seed    # first time only: adds the sample data
+npm run dev     # every time: starts the site
 ```
 
-The first run installs the packages, creates `server/.env`, adds starter data to an empty database, then starts the site. Website: http://localhost:5173, login: http://localhost:5173/admin
+Both commands install missing packages and create `server/.env` if needed. `npm run dev` never changes your data. Website: http://localhost:5173, login: http://localhost:5173/admin
 
 Using Atlas? Copy `server/.env.example` to `server/.env` first, then set `MONGO_URI` and `JWT_SECRET`.
 
-`npm run seed` resets everything: it **deletes all data** and adds the samples again.
+Careful: `npm run seed` resets everything: it **deletes all data** and adds the samples again.
 
 ## Demo logins (password `Admin@12345`, change before going live)
 | Email | Can do |

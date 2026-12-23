@@ -3,7 +3,6 @@ const mongoose = require("mongoose"), bcrypt = require("bcryptjs");
 const { Branch, User, Offer, Booking, Content } = require("./models");
 (async () => {
   await mongoose.connect(process.env.MONGO_URI);
-  if (process.argv.includes("--if-empty") && (await User.exists({}))) return mongoose.disconnect();
   await Promise.all([Branch, User, Offer, Booking, Content].map((m) => m.deleteMany()));
   const [first] = await Branch.create(["Saheed Nagar", "Patia", "Cuttack Road"].map((name) => ({ name, address: `${name}, Bhubaneswar`, phone: "+91 90000 00000" })));
   const password = await bcrypt.hash("Admin@12345", 10);
