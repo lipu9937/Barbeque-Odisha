@@ -16,6 +16,18 @@ Using Atlas? Copy `server/.env.example` to `server/.env` first, then set `MONGO_
 
 Careful: `npm run seed` resets everything: it **deletes all data** and adds the samples again.
 
+## Deploy on Render (one Web Service)
+| Setting | Value |
+|---|---|
+| Root Directory | the folder that holds this README (empty if it is the top of your repo) |
+| Build Command | `npm run build` |
+| Start Command | `npm start` |
+| Environment | `MONGO_URI` = your Atlas link, `JWT_SECRET` = a long random text |
+
+In Atlas, under Network Access, allow Render to connect (`0.0.0.0/0` allows any address).
+
+To add the sample data to a new Atlas database, put the same `MONGO_URI` in `server/.env` on your computer and run `npm run seed` once. It **deletes all data** in that database first.
+
 ## Demo logins (password `Admin@12345`, change before going live)
 | Email | Can do |
 |---|---|
