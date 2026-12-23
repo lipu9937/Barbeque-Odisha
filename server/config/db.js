@@ -5,7 +5,8 @@ const mongoose = require("mongoose");
 let retryTimer;
 
 async function connect() {
-  const uri = process.env.MONGO_URI;
+  // Spaces or quotes pasted into a hosting dashboard would otherwise break the link
+  const uri = (process.env.MONGO_URI || "").trim().replace(/^["']|["']$/g, "");
   if (!uri) {
     console.error("MONGO_URI is missing. Create server/.env (copy server/.env.example).");
     return;

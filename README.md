@@ -28,6 +28,9 @@ In Atlas, under Network Access, allow Render to connect (`0.0.0.0/0` allows any 
 
 To add the sample data to a new Atlas database, put the same `MONGO_URI` in `server/.env` on your computer and run `npm run seed` once. It **deletes all data** in that database first.
 
+### Blank page or "cannot reach its database"
+The server is running but is not connected to MongoDB. Open your Render service, then **Logs**, and find `MongoDB connection failed` or `MONGO_URI is missing`.
+
 ## Demo logins (password `Admin@12345`, change before going live)
 | Email | Can do |
 |---|---|
