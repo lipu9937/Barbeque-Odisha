@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- COLOR SYSTEM (R G B values) ---------- */
+:root {
+  color-scheme: light;
+  --page: 251 245 234;
+  --surface: 255 255 255;
+  --soft: 243 234 216;
+  --ink: 33 38 32;
+  --brand: 31 74 54;
+  --brand-dark: 20 52 38;
+  --violet: 62 112 74;
+  --pop: 217 108 24;
+  --shadow: 31 60 40;
+  --slate-50: 248 249 253; --slate-100: 240 242 250; --slate-200: 226 230 242;
+  --slate-300: 203 210 228; --slate-400: 148 160 188; --slate-500: 100 112 140;
+  --slate-600: 71 82 108;   --slate-700: 51 61 84;    --slate-800: 30 38 60;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: 14 26 20;
+  --surface: 24 40 31;
+  --soft: 19 33 26;
+  --ink: 246 240 226;
+  --brand: 196 96 22;
+  --brand-dark: 228 134 48;
+  --violet: 168 62 30;
+  --pop: 244 176 66;
+  --shadow: 0 0 0;
+  --slate-50: 19 23 44;  --slate-100: 26 31 58;   --slate-200: 40 47 80;
+  --slate-300: 62 72 108; --slate-400: 125 137 172; --slate-500: 150 161 194;
+  --slate-600: 176 186 214; --slate-700: 200 208 230; --slate-800: 222 228 244;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-body text-slate-800 bg-page antialiased leading-relaxed overflow-x-hidden; }
+  h1, h2, h3, h4 { @apply font-heading text-ink tracking-tight; }
+  img { @apply max-w-full; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+  ::selection { background: rgb(var(--brand) / 0.25); }
+}
+
+@layer components {
+  .wrap { @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-16 md:py-24; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0; }
+  .btn-primary { @apply btn text-white bg-gradient-to-r from-brand to-violet bg-[length:200%_100%] hover:bg-right hover:shadow-glow; }
+  .btn-outline { @apply btn border border-slate-300 text-ink hover:border-brand hover:text-brand hover:bg-brand/5; }
+  .card { @apply relative bg-surface rounded-2xl border border-slate-200 shadow-soft transition duration-300 hover:border-transparent hover:-translate-y-1.5 hover:shadow-glow gradient-border; }
+  .field { @apply w-full border border-slate-200 rounded-xl px-4 py-3 bg-surface text-ink placeholder:text-slate-400 transition focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent; }
+  .text-gradient { @apply bg-gradient-to-r from-brand via-violet to-pop bg-clip-text text-transparent bg-[length:200%_auto] animate-shimmer; }
+  .glass { @apply bg-surface/70 backdrop-blur-xl border border-slate-200/70; }
+  .gradient-border { position: relative; }
+  .gradient-border::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--violet)), rgb(var(--pop)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .gradient-border:hover::before, .gradient-border.is-active::before { opacity: 1; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand bg-brand/10 rounded-full px-3.5 py-1.5 mb-4; }
+  .bg-grid {
+    background-image: linear-gradient(rgb(var(--slate-300) / 0.35) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--slate-300) / 0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+            mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  }
+  .bg-grid-dark {
+    background-image: linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgb(var(--slate-300) / 0.7) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+}
+
+/* Custom mouse pointer (see components/ui/CustomCursor.jsx): hide the system arrow, but keep the
+   normal text caret over form fields. The class is only added on devices with a real mouse. */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+
+/* Smooth cross-fade of colors while switching theme (class is added by the toggle for ~0.4s) */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, box-shadow .35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Opening company-name animation (components/ui/Intro.jsx) */
+.intro { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; overflow: hidden; color: #fff;
+  background: radial-gradient(circle at 50% 45%, #25215c 0%, #0b0d20 65%); transition: opacity .5s ease, transform .5s ease; }
+.intro-hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.intro-name { display: flex; align-items: center; font-weight: 800; font-size: clamp(3rem, 14vw, 7rem); line-height: 1.2; }
+.intro-name > span { display: inline-block; }
+.intro-mark { width: 1.25em; height: 1.25em; margin-right: .12em; border-radius: .28em; display: inline-flex !important; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #5457ff, #8b5cf6 55%, #ff5c7c); box-shadow: 0 0 60px rgba(124, 92, 246, .55); animation: intro-mark .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.intro-letter { animation: intro-rise .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+.intro-dot { color: #ff5c7c; animation: intro-pop .5s cubic-bezier(.2, 2, .4, 1) 1.15s both; }
+.intro-line { width: min(18rem, 60vw); height: 3px; border-radius: 3px; background: linear-gradient(90deg, #5457ff, #8b5cf6, #ff5c7c); animation: intro-grow .9s ease 1.2s both; }
+.intro-tag { letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; text-align: center; color: #c7c9e8; animation: intro-rise .6s ease 1.45s both; }
+@keyframes intro-mark { from { opacity: 0; transform: scale(0) rotate(-180deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes intro-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .intro, .intro * { animation: none !important; transition: none !important; } }
+
+/* Restaurant motion */
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; animation: kenburns 18s ease-in-out infinite alternate; }
+.spice { position: absolute; bottom: -20px; border-radius: 50%; background: #f2a33c; opacity: 0; animation: rise linear infinite; }
+.marquee { display: flex; width: max-content; animation: slide 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.zoom { transition: transform .7s ease; }
+.card:hover .zoom { transform: scale(1.1); }
+.offer { position: relative; overflow: hidden; }
+.offer::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 40%, rgb(242 163 60 / .25) 50%, transparent 60%); transform: translateX(-100%); animation: shine 4s ease-in-out infinite; }
+.float { animation: float 6s ease-in-out infinite; }
+.btn-primary:not(:disabled):active { scale: .95; }
+@keyframes kenburns { to { transform: scale(1.18) translate(-2%, -2%); } }
+@keyframes rise { 15% { opacity: .8; } to { transform: translate(40px, -75vh); opacity: 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes shine { 60%, 100% { transform: translateX(100%); } }
+@keyframes float { 50% { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .hero-bg, .spice, .marquee, .offer::after, .float { animation: none; } .zoom { transition: none; } }
